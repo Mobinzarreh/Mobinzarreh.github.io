@@ -9,3 +9,5 @@ fonts\.googleapis\.com
 fonts\.gstatic\.com
 # The site itself: its pages are checked as local files
 mobinzarreh\.com
+# Streamlit apps redirect bots to a sign-in loop, but open fine in a browser
+streamlit\.app
