@@ -1,0 +1,11 @@
+# Sites that block automated checks, so they would always look broken
+linkedin\.com
+lnkd\.in
+scholar\.google\.com
+# DOIs are permanent, and several publishers block automated checks
+doi\.org
+# Font hosts: the preconnect links point at bare domains
+fonts\.googleapis\.com
+fonts\.gstatic\.com
+# The site itself: its pages are checked as local files
+mobinzarreh\.com

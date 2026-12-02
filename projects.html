@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Mobin Zarreh</title>
+  <meta name="description" content="Projects by Mobin Zarreh in optimization, decision support with digital twins and AI agents, and collaborative engineering.">
+  <link rel="canonical" href="https://mobinzarreh.com/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mobin Zarreh">
+  <meta property="og:url" content="https://mobinzarreh.com/projects.html">
+  <meta property="og:title" content="Projects · Mobin Zarreh">
+  <meta property="og:description" content="Optimization, decision support with digital twins and AI agents, and collaborative engineering.">
+  <meta property="og:image" content="https://mobinzarreh.com/assets/img/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mobin Zarreh: optimize decisions, build decision support, collaborative engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Mobin Zarreh<span>.</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="research.html">Research</a>
+        <a href="news.html">News</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="assets/Mobin_Zarreh_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow rule">Projects</span>
+        <h1>From the model to the people who use it</h1>
+        <p>Grouped the way I work: optimize the decision, build the decision support that puts it in people's hands,
+          and engineer systems that people collaborate in.</p>
+        <div class="jump">
+          <a href="#optimize">01 · Optimize decisions</a>
+          <a href="#decision-support">02 · Build decision support</a>
+          <a href="#collaborative">03 · Collaborative engineering</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== 01 -->
+    <section class="theme" id="optimize">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 · Optimize decisions</span>
+          <h2>Large-scale optimization and machine learning</h2>
+          <p>Network design, routing, scheduling and supply chains: mixed-integer programming, decomposition,
+            metaheuristics, and machine learning that makes the search faster.</p>
+        </div>
+
+        <article class="project" id="lns">
+          <div>
+            <h3>ML-guided large neighborhood search for middle-mile network design</h3>
+            <p>E-commerce middle-mile networks move demand from vendors through fulfillment centers to last-mile depots.
+              Choosing a path for every demand, and a mode and dispatch frequency for every lane, gives mixed-integer
+              programs with hundreds of thousands of binary variables. A large neighborhood search frees part of the
+              network, fixes the rest and re-solves a small MIP, over and over. Most of that effort is wasted.</p>
+            <dl>
+              <dt>Builds on</dt><dd>Greening, Dahan and Erera (2023),
+                <a href="https://doi.org/10.1016/j.trb.2023.102782" target="_blank" rel="noopener noreferrer">Lead-time-constrained
+                middle-mile consolidation network design with fixed origins and destinations</a>, <em>Transportation Research
+                Part B</em> 174, 102782. The model and the baseline heuristic come from this paper.</dd>
+              <dt>Approach</dt><dd>Two learned levers on top of a heuristic search: a random forest that trims each demand's
+                candidate paths, and a gradient-boosted model that decides which demands are worth freeing.</dd>
+              <dt>Result</dt><dd>Reaches the published heuristic's 2-hour solution quality 75 to 107 minutes sooner,
+                on 300 test instances (62,000 to 519,000 candidate paths).</dd>
+              <dt>Stack</dt><dd>Python, Gurobi (MILP), scikit-learn (random forests, gradient boosting), action-value
+                learning, Parquet, HPC with SLURM job arrays on ASU's Sol supercomputer</dd>
+              <dt>Status</dt><dd>Paper in preparation with Dr. Lacy Greening. Presented at the INFORMS Annual Meeting
+                2026.</dd>
+              <dt>Code</dt><dd>Shared once the paper is submitted or out as a preprint.</dd>
+            </dl>
+          </div>
+          <figure>
+            <svg viewBox="0 0 400 250" role="img" aria-label="Diagram: a learned model chooses which demands to free, then a small MIP is re-solved, in a loop" style="border:1px solid var(--line);border-radius:10px;background:#f8f7f5">
+              <g font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle">
+                <text x="200" y="52" fill="#191919" font-size="15" font-weight="600">Large neighborhood search, learned</text>
+                <rect x="24" y="86" width="104" height="58" rx="8" fill="#fff" stroke="#d9d6d0"/>
+                <text x="76" y="111" fill="#191919" font-weight="600">Network</text>
+                <text x="76" y="129" fill="#5f5f5f" font-size="11">all demands</text>
+                <rect x="148" y="86" width="104" height="58" rx="8" fill="#f7eef1" stroke="#8c1d40"/>
+                <text x="200" y="111" fill="#8c1d40" font-weight="600">ML picks</text>
+                <text x="200" y="129" fill="#6e1632" font-size="11">paths, demands</text>
+                <rect x="272" y="86" width="104" height="58" rx="8" fill="#fff" stroke="#d9d6d0"/>
+                <text x="324" y="111" fill="#191919" font-weight="600">Small MIP</text>
+                <text x="324" y="129" fill="#5f5f5f" font-size="11">Gurobi</text>
+                <path d="M128 115 H144 M252 115 H268" stroke="#8a8a8a" stroke-width="1.5" fill="none"/>
+                <path d="M324 150 V186 H76 V150" stroke="#ffc627" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <text x="200" y="208" fill="#5f5f5f" font-size="11">repeat with the better solution</text>
+              </g>
+            </svg>
+            <figcaption>The search loop with its two learned levers.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project text-only" id="vrp">
+          <div>
+            <h3>Heterogeneous-fleet, multi-depot, multi-trip vehicle routing</h3>
+            <p>Urban delivery with small and large vehicles, several depots and time windows, after Şahin and Yaman
+              (2022). I formulated it as a workday-based integer program and solved it with branch-and-price on small-
+              and medium-scale instances.</p>
+            <div class="chips"><span class="chip">Pyomo</span><span class="chip">Gurobi</span><span class="chip">Branch-and-price</span><span class="chip">Integer programming</span></div>
+          </div>
+        </article>
+
+        <article class="project text-only" id="rostering">
+          <div>
+            <h3>Workforce scheduling: constraint programming vs. integer programming</h3>
+            <p>One nurse-rostering problem (coverage by skill level, contract hours and day-off preferences) solved with
+              OR-Tools CP-SAT and with Pyomo and Gurobi, side by side, to show when each modeling style fits.</p>
+            <div class="chips"><span class="chip">OR-Tools CP-SAT</span><span class="chip">Constraint programming</span><span class="chip">Pyomo</span><span class="chip">Gurobi</span></div>
+          </div>
+        </article>
+
+        <article class="project text-only">
+          <div>
+            <h3>Also in this theme</h3>
+            <ul class="plain-list">
+              <li>Location-routing for pharmaceutical waste, with genetic algorithms and particle swarm optimization
+                <span class="meta">Mathematical Problems in Engineering, 2023</span></li>
+              <li>Perishables in closed-loop supply chains: a review
+                <span class="meta">Sustainability, 2024</span></li>
+              <li>U.S. and Japanese lettuce supply chain system architecture
+                <span class="meta">APMS 2025, Springer</span></li>
+              <li>Inventory location-allocation with queuing under uncertain demand
+                <span class="meta">Under review</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== 02 -->
+    <section class="theme" id="decision-support">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 · Build decision support</span>
+          <h2>Digital twins and AI agents</h2>
+          <p>Decision support people actually use. The language model picks the tool and writes the words, and every
+            number comes from the model and the data underneath.</p>
+        </div>
+
+        <article class="project" id="copilot">
+          <div>
+            <h3>Inventory Health Copilot</h3>
+            <p>A supply-chain planning copilot for a multi-echelon service-parts network: one central distribution center
+              that serves its own customers and restocks three regional ones. It answers the questions a planning manager
+              asks every week: how long will today's stock last, which parts and sites are at risk, does the supply on
+              order fix it, and what should the planner do first.</p>
+            <dl>
+              <dt>Pipeline</dt><dd>Reads messy exports, cleans them with a written rule for every decision, and projects
+                every part and site day by day, counting only the restock the central DC can really send. Each open PO
+                gets a verdict, and the planner gets parts to order and stock to move.</dd>
+              <dt>Agent</dt><dd>A LangChain agent with four tools (read-only SQL, charts, any chart, a what-if move).
+                "How I got this" shows every step and its SQL. It passes 18 of 18 evaluation questions, five of them
+                traps.</dd>
+              <dt>Data</dt><dd>Synthetic, from a generator that plants the problems real exports have. The tests check
+                that the pipeline finds every one.</dd>
+              <dt>Stack</dt><dd>Python, pandas, SQL, Streamlit, Plotly, LangChain, LangGraph, LangSmith (observability),
+                pytest, GitHub Actions CI</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Mobinzarreh/inventory-health-copilot" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
+            </dl>
+          </div>
+          <figure>
+            <img src="assets/img/copilot-agent.jpg" alt="The planning agent answering a what-if stock move with a before-and-after table" loading="lazy">
+            <figcaption>The agent answering a what-if stock move: weeks of supply and status before and after.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project" id="flood-agent">
+          <div>
+            <h3>Flood-impact tools for AI agents on a coastal digital twin</h3>
+            <p>The Impact Assessment Subsystem of the Coastal Zone Digital Twin turns flood model output into impact
+              numbers. I built its Model Context Protocol server, so LLM agents can run the assessments in a
+              conversation.</p>
+            <dl>
+              <dt>Tools</dt><dd>People in the flooded area by day and county, aquaculture stress, which roads a flood
+                cuts, and where to site facilities when roads flood (a capacitated vehicle routing problem per scenario
+                and day).</dd>
+              <dt>Engineering</dt><dd>Asynchronous runs for long solver jobs, tool contracts that keep the agent from
+                inventing results, an interactive map inside the chat, and OAuth2 sign-in for multi-user deployment.</dd>
+              <dt>Showcase</dt><dd>Built for a live demo at the AGU 2026 Hyperwall.</dd>
+              <dt>Stack</dt><dd>Python, MCP, FastAPI, Celery, RabbitMQ, Docker Compose, Keycloak (OAuth2/OIDC), xarray and
+                geospatial data, LibreChat</dd>
+            </dl>
+            <p class="support">Supported by NASA under Grant No. 80NSSC24K0875.</p>
+          </div>
+          <figure>
+            <svg viewBox="0 0 400 250" role="img" aria-label="Diagram: a planner asks an AI agent, the agent calls flood-impact tools, and the answer comes back with numbers and a map" style="border:1px solid var(--line);border-radius:10px;background:#f8f7f5">
+              <g font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle">
+                <text x="200" y="52" fill="#191919" font-size="15" font-weight="600">AI agent + flood models</text>
+                <rect x="24" y="84" width="100" height="52" rx="8" fill="#fff" stroke="#d9d6d0"/>
+                <text x="74" y="115" fill="#191919" font-weight="600">Planner asks</text>
+                <rect x="150" y="84" width="100" height="52" rx="8" fill="#fff" stroke="#d9d6d0"/>
+                <text x="200" y="115" fill="#191919" font-weight="600">LLM agent</text>
+                <rect x="276" y="84" width="100" height="52" rx="8" fill="#f7eef1" stroke="#8c1d40"/>
+                <text x="326" y="107" fill="#8c1d40" font-weight="600">MCP tools</text>
+                <text x="326" y="124" fill="#6e1632" font-size="11">impact, siting</text>
+                <path d="M124 110 H146 M250 110 H272" stroke="#8a8a8a" stroke-width="1.5" fill="none"/>
+                <rect x="88" y="164" width="224" height="46" rx="8" fill="#fff6db" stroke="#ffc627"/>
+                <text x="200" y="192" fill="#191919" font-weight="600">Numbers + map, from the models</text>
+                <path d="M326 136 V150 H200 V160" stroke="#8a8a8a" stroke-width="1.5" fill="none"/>
+              </g>
+            </svg>
+            <figcaption>How a question flows through the agent and its tools.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project" id="ditse">
+          <div>
+            <h3>DiTSE: an agentic digital twin for project scheduling</h3>
+            <p>Projects run on crews, machines and parts that must arrive on time. When a machine breaks or a part is
+              late, replanning by hand takes hours. DiTSE lets a planner do it in a conversation.</p>
+            <dl>
+              <dt>Engine</dt><dd>A genetic algorithm orders the tasks to minimize project duration and inventory holding
+                cost, under resource and material constraints.</dd>
+              <dt>Agent</dt><dd>LangChain tools I built on top: generate scenarios, run what-ifs (for example inventory at
+                50%), inject disruptions such as a resource going offline, reschedule, and explain bottlenecks and KPIs
+                in plain English, with Gantt and inventory charts.</dd>
+              <dt>Engineering</dt><dd>Middleware that caps model and solver calls, retries and falls back to a second
+                model; session state so tools chain without passing data through the prompt; a Streamlit chat UI in
+                Docker; tests.</dd>
+              <dt>Stack</dt><dd>Python, LangChain, genetic algorithm, Streamlit, Docker, Poetry, pytest</dd>
+            </dl>
+            <p class="support">Supported by the ASU–SRP Joint Research Program (JRP). The genetic algorithm solver is by
+              Woosang Cho.</p>
+          </div>
+          <figure>
+            <img src="assets/img/ditse-disruption.jpg" alt="Two Gantt charts: the optimized schedule, then the reschedule after a resource goes offline, with moved tasks highlighted" loading="lazy">
+            <figcaption>A resource goes offline for 8 periods. The reschedule moves the affected tasks and the project
+              finishes in 24 periods instead of 22. Drawn with DiTSE's own solver.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== 03 -->
+    <section class="theme" id="collaborative">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 · Collaborative engineering</span>
+          <h2>Strategic behavior in shared systems</h2>
+          <p>When a system only works if people collaborate, its design decides whether they will. I model that with game
+            theory, simulate it with agents, and test it with people.</p>
+        </div>
+
+        <article class="project stacked" id="irrigation">
+          <div>
+            <h3>Flood irrigation: how network layout decides whether neighbors collaborate</h3>
+            <p>Neighborhood flood irrigation only works if households keep sharing the canals; any one of them can leave
+              for drip irrigation on city water. I modeled the choice as a three-player stag hunt, compared four network
+              layouts with strategic risk dominance, and validated the analysis with large-scale agent-based
+              simulation.</p>
+            <dl>
+              <dt>Result</dt><dd>The star layout is the most stable and the bus layout the most cost-efficient. Risk
+                dominance predicts the simulated outcome almost perfectly (r = −0.995).</dd>
+              <dt>Published</dt><dd><a href="https://doi.org/10.1007/s11269-025-04296-2" target="_blank" rel="noopener noreferrer">Water Resources Management,
+                2025</a>, with Prof. Paul Grogan ·
+                <a href="https://news.engineering.asu.edu/2025/08/game-theory-proves-good-engineering-makes-good-neighbors/" target="_blank" rel="noopener noreferrer">ASU News</a></dd>
+              <dt>Code</dt><dd><a href="https://github.com/Mobinzarreh/flood-irrigation-strategic-design" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
+              <dt>Stack</dt><dd>Python, NumPy, SciPy, pandas, game theory (risk dominance), agent-based modeling, pytest,
+                GitHub Actions CI</dd>
+            </dl>
+            <p class="support">Supported in part by the ASU Fulton Schools of Engineering (Fulton Fellow) and NSF Grant No. 2422337.</p>
+          </div>
+          <figure>
+            <img src="assets/img/irrigation-topologies.svg" alt="Four irrigation layouts compared: linear, tree, bus and star, with stability, simulated collaboration and payoff for each; star is the most stable and bus the most cost-efficient" loading="lazy">
+          </figure>
+        </article>
+
+        <article class="project" id="stratdyn">
+          <div>
+            <h3>A human-subjects experiment on collaboration under risk</h3>
+            <p>A joint study of Arizona State University and Virginia Tech, with Dr. Alkım Avşar. Sixty participants in
+              thirty pairs chose, round after round, between collaborative and individual design options. The treatment
+              arm also saw how hard collaboration was for the pair as a whole.</p>
+            <dl>
+              <dt>Platform</dt><dd>Built the experiment's web application with an AI coding assistant, deployed it, and
+                ran it in production for 15 online sessions.</dd>
+              <dt>Analysis</dt><dd>A schema-validated data pipeline with tests, and generalized estimating equations
+                clustered by pair.</dd>
+              <dt>Stack</dt><dd>Node.js, Express, Socket.IO (the app); Python, pandas, statsmodels, pytest (the
+                analysis)</dd>
+              <dt>Status</dt><dd>Presented at the INFORMS Annual Meeting 2026. Paper in preparation with Dr. Alkım Avşar
+                and Prof. Paul Grogan.</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Mobinzarreh/stratdyn" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
+            </dl>
+          </div>
+          <figure>
+            <img src="assets/img/stratdyn-interface.jpg" alt="The experiment's decision screen: individual and paired collaboration difficulty, and the payoff table for each design option" loading="lazy">
+            <figcaption>The decision screen in the treatment arm: the player's own difficulty, the pair's, and the
+              payoffs.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project text-only" id="trust">
+          <div>
+            <h3>Trust in collaborative systems: trust-sensitive vs. Bayesian agents</h3>
+            <p>A decision agent that keeps two states, its belief about a partner and its confidence in that belief, in
+              a repeated stag hunt. Compared with cumulative, discounted and sliding-window Bayesian agents against twelve
+              partner strategies.</p>
+            <dl>
+              <dt>Stack</dt><dd>Python, NumPy, SciPy, pandas, joblib, agent-based and Monte Carlo simulation, Bayesian
+                learning</dd>
+              <dt>Status</dt><dd>Design Science, in revision (with Prof. Paul Grogan)</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Mobinzarreh/trust-stag-hunt-simulation" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project text-only">
+          <div>
+            <h3>Also in this theme</h3>
+            <ul class="plain-list">
+              <li>Pricing drinking water under dynamic supply and demand: a Stackelberg game with government intervention
+                <span class="meta">Water Resources Management, 2024 · from my M.S. thesis</span></li>
+              <li>Cybersecurity in cyber-physical manufacturing: a quantal response equilibrium study
+                <span class="meta">Journal of Future Sustainability, 2025</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="year">2026</span> Mobin Zarreh · Tempe, Arizona</span>
+      <span><a href="mailto:mzarreh@asu.edu">Email</a> · <a href="https://www.linkedin.com/in/mobin-zarreh" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://github.com/Mobinzarreh" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://scholar.google.com/citations?user=8SZajMwAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a></span>
+    </div>
+  </footer>
+</body>
+</html>
