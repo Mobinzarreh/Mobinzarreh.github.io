@@ -313,6 +313,34 @@
           </figure>
         </article>
 
+        <article class="project text-only" id="stratdyn-llm">
+          <div>
+            <h3>Can LLM agents stand in for people? Simulated pairs checked against two human experiments</h3>
+            <p>LLMs are increasingly used to simulate human participants, but in collaboration the question is whether
+              they coordinate the way people do. I put pairs of LLM agents through the exact tasks of two collaboration
+              experiments (112 people, 1,378 pair-rounds) and scored them against the human results. The study then
+              asks whether reasoning about the partner (Theory of Mind) makes agents more human-like, and whether a
+              validated simulation can tell us what information to show partners, and when, to prevent coordination
+              failure.</p>
+            <dl>
+              <dt>Agents</dt><dd>Personas drawn from each study's participants, session memory, optional chat with the
+                partner under the same rules people had, and probes of what each agent believes about its partner.
+                Controls for what the model already knows: a relabeled cover story, a chat-off block and a
+                game-recognition check.</dd>
+              <dt>Evaluation</dt><dd>A scorecard that refits the human studies' own analyses on simulated pairs, a
+                screen of open-weight models with a selection rule set in advance, and a comparison of open and closed
+                models across four conditions and four chat designs.</dd>
+              <dt>Engineering</dt><dd>A multi-provider, OpenAI-compatible client with per-call logging, a cost guard,
+                and a parallel runner (about 6 calls per second); 126 tests.</dd>
+              <dt>Next</dt><dd>Theory of Mind prompting levels, a cognitive model fit on both human datasets, a
+                held-out-condition test, and simulated information design.</dd>
+              <dt>Stack</dt><dd>Python, open-weight and frontier LLMs (Llama, Gemma, OLMo, GPT, Claude, Gemini),
+                pandas, statsmodels, pytest, uv</dd>
+              <dt>Status</dt><dd>In progress, with Prof. Paul Grogan. Code private until the paper.</dd>
+            </dl>
+          </div>
+        </article>
+
         <article class="project text-only" id="trust">
           <div>
             <h3>Trust in collaborative systems: trust-sensitive vs. Bayesian agents</h3>
